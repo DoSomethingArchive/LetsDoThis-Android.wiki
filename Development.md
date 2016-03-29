@@ -90,10 +90,38 @@ Before starting, you'll want to make sure you have a couple tools installed.
 
 ## Development
 
-WIP
+#### IDE
+
+The [Android Studio docs](http://developer.android.com/tools/studio/index.html) are hopefully sufficient in figuring out how to get started using the IDE.
+
+#### Emulator
+
+Using [Genymotion](https://www.genymotion.com/) as a virtual emulator has been helpful to productivity.
+
+#### React Native
+
+A benefit to developing the React Native JavaScript for the app is that code can be deployed to the app without requiring a rebuild. In order for this to work though, it does require the React Native packager to be running. You can do this simply by running this from the project root:
+
+```
+$ npm start
+```
 
 ## Building for Release
 
-WIP
-
 * **Download the keystore.** The file can be found [here](https://www.dropbox.com/sh/1ma7nrojps15cbg/AAA_cmy4BF__u12ueyEpX_XMa?dl=0). You will need to be a member of the org to have access to it. This file should be saved to the project root.
+
+* **Bundle React Native.** When the React Native packager isn't running, the app expects there to be an **index.android.bundle** file instead. In order to create this for Release builds, you will run this from the project root:
+
+  ```
+  $ react-native bundle --platform android --dev false --entry-file index.android.js \
+    --bundle-output app/src/main/assets/index.android.bundle \
+    --assets-dest app/src/main/res/
+  ```
+
+* **Build for Release.** This can either be done from within [Android Studio](http://developer.android.com/tools/building/building-studio.html). Or from the command line:
+
+  ```
+  $ ./gradlew installRelease
+  ```
+
+  Other related documentation that would just be good to know: http://developer.android.com/tools/publishing/preparing.html
