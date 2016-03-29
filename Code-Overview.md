@@ -1,6 +1,6 @@
 This page provides a brief review of the app code and how it's structured. By no means comprehensive, the goal here is primarily to point the reader in the direction towards which they can then find more detailed answers to their questions.
 
-Development of the app was done in (Android Studio)[http://developer.android.com/tools/studio/index.html]. [Fabric](https://www.fabric.io) handles internal app distribution. (Parse)[https://parse.com] currently handles push notifications (though this will be shutdown in January 2017). (React Native)[https://facebook.github.io/react-native/] was used to develop the News Feed portion of the app.
+Development of the app was done in [Android Studio](http://developer.android.com/tools/studio/index.html). [Fabric](https://www.fabric.io) handles internal app distribution. [Parse](https://parse.com) currently handles push notifications (though this will be shutdown in January 2017). [React Native](https://facebook.github.io/react-native/) was used to develop the News Feed portion of the app.
 
 A more complete list of the 3rd party libraries used to create the app can as always be found in the `dependencies` config in **/app/build.gradle**. 
 
