@@ -1,0 +1,39 @@
+This page provides a brief review of the app code and how it's structured. By no means comprehensive, the goal here is primarily to point the reader in the direction towards which they can then find more detailed answers to their questions.
+
+Development of the app was done in (Android Studio)[http://developer.android.com/tools/studio/index.html]. [Fabric](https://www.fabric.io) handles internal app distribution. (Parse)[https://parse.com] currently handles push notifications (though this will be shutdown in January 2017). (React Native)[https://facebook.github.io/react-native/] was used to develop the News Feed portion of the app.
+
+A more complete list of the 3rd party libraries used to create the app can as always be found in the `dependencies` config in **/app/build.gradle**. 
+
+See the Development wiki page for info on developer setup.
+
+From here, if folder paths are mentioned, assume they start from **/app/src/main/java/org/dosomething/letsdothis** unless otherwise specified.
+
+### Screens/UI
+
+Activities and Fragments are the high-level components that draw to the screen and that the user interacts through. All Activities and Fragments should be found in the **/ui** folder. The following diagram should give an idea of the general user flow through use of the DoSomething app and what classes in code is responsible for those.
+
+<a href="https://www.lucidchart.com/invitations/accept/861eb260-a4cb-48f0-982d-67b8afe6934a" target="_blank"><img src="https://www.lucidchart.com/publicSegments/view/36ab67b1-da25-46fb-9343-daac885a7905/image.jpeg" width=600></a>
+
+##### ui/adapters
+
+Adapters bind data to views - typically RecyclerViews. The navigation drawer, campaign detail screen and profile screen use views that have adapters here.
+
+##### ui/views
+
+This folder contains custom views. Particularly in **/ui/views/typeface**, there are classes that extend regular UI components like EditText mainly to use custom fonts with these views.
+
+### Network
+
+Code that defines what network calls the app makes and the data around how they should be used is in the **/network** folder. We use Retrofit 1.9.0.
+
+Java interfaces for the Northstar and Phoenix APIs are appropriately named NorthstarAPI.java and PhoenixAPI.java.
+
+The classes in **/network/models** define the structure of data for various network requests and responses.
+
+### Tasks
+
+WIP
+
+### React Native
+
+WIP
