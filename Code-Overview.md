@@ -32,7 +32,11 @@ The classes in **/network/models** define the structure of data for various netw
 
 ### Tasks
 
-WIP
+To avoid blocking the UI thread, Tasks are regularly used to run processes on a separate thread. Activities and Fragments are responsible for registering for and unregistering from receiving events posted from tasks. Basically anywhere you see some combination of `Queue.execute(new CustomTask())` and `void onEventMainThread(CustomTask task)`, the executing and consuming of a task is happening.
+
+Tasks in the DoSomething app are primarily used for making network requests and receiving their responses.
+
+All tasks are in the **/tasks** folder.
 
 ### React Native
 
