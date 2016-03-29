@@ -1,1 +1,1 @@
-The DoSomething Android is a hybrid React Native app, using a combination of both native code and React Native components.
+DoSomething Android is a hybrid React Native app, using a combination of both native code and React Native components.
