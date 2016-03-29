@@ -10,7 +10,7 @@ From here, if folder paths are mentioned, assume they start from **/app/src/main
 
 ### Screens/UI
 
-Activities and Fragments are the high-level components that draw to the screen and that the user interacts through. All Activities and Fragments should be found in the **/ui** folder. The following diagram should give an idea of the general user flow through use of the DoSomething app and what classes in code is responsible for those.
+Activities and fragments are the high-level components that draw to the screen and that the user interacts through. All activities and fragments should be found in the **/ui** folder. The following diagram should give an idea of the general user flow through use of the DoSomething app and what classes in code is responsible for those.
 
 <a href="https://www.lucidchart.com/invitations/accept/861eb260-a4cb-48f0-982d-67b8afe6934a" target="_blank"><img src="https://www.lucidchart.com/publicSegments/view/36ab67b1-da25-46fb-9343-daac885a7905/image.jpeg" width=600></a>
 
@@ -32,7 +32,7 @@ The classes in **/network/models** define the structure of data for various netw
 
 ### Tasks
 
-To avoid blocking the UI thread, Tasks are regularly used to run processes on a separate thread. Activities and Fragments are responsible for registering for and unregistering from receiving events posted from tasks. Basically anywhere you see some combination of `Queue.execute(new CustomTask())` and `void onEventMainThread(CustomTask task)`, the executing and consuming of a task is happening.
+To avoid blocking the UI thread, Tasks are regularly used to run processes on a separate thread. Activities and fragments are responsible for registering for and unregistering from receiving events posted from tasks. Basically anywhere you see some combination of `Queue.execute(new CustomTask())` and `void onEventMainThread(CustomTask task)`, the executing and consuming of a task is happening.
 
 Tasks in the DoSomething app are primarily used for making network requests and receiving their responses.
 
@@ -40,4 +40,24 @@ All tasks are in the **/tasks** folder.
 
 ### React Native
 
-WIP
+React Native was used to create the app's news feed. The view that the React Native application lives within is **/ui/fragments/NewsFragment.java**.
+
+For more information on how to build and develop changes to React Native code, see the Development wiki page.
+
+##### index.android.js
+
+This file acts an entry point to the rest of the React Native code and simply registers the main news feed component.
+
+It'd seem like it would make most sense to keep this file with the rest of its brethren in **/app/react**, but the tooling didn't like it for some reason.
+
+##### /app/react
+
+The remaining React Native JavaScript code lives here.
+
+**newsfeed-view.js:** This is the main container view.
+**newsfeed-post.js:** This is the view for each individual post in the feed
+**network-error-view.js:** This is the view shown on the news feed if a network error is detected
+
+##### /app/src/main/java/org/dosomething/letsdothis/react
+
+Sometimes the React Native JavaScript code needs to interface with native code. This is done through custom modules that live in this folder.
