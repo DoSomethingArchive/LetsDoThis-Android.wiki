@@ -108,6 +108,8 @@ $ npm start
 
 ## Building for Release
 
+* **Upgrade the apk version.** If you haven't already done this, you'll need to update the `versionCode` and `versionName` for the new apk. These values are found in the **app/build.gradle** file. See [here](http://developer.android.com/tools/publishing/versioning.html) for more info.
+
 * **Download the keystore.** The file can be found [here](https://www.dropbox.com/sh/1ma7nrojps15cbg/AAA_cmy4BF__u12ueyEpX_XMa?dl=0). You will need to be a member of the org to have access to it. This file should be saved to the project root.
 
 * **Bundle React Native.** When the React Native packager isn't running, the app expects there to be an **index.android.bundle** file instead. In order to create this for Release builds, you will run this from the project root:
