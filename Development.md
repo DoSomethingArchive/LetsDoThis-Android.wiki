@@ -73,7 +73,7 @@ Before starting, you'll want to make sure you have a couple tools installed.
 
 * **Install fonts.** Our custom font files need to be included in the **/app/src/main/assets/fonts** folder. The fonts can be found [here](https://www.dropbox.com/sh/jdu5fkm3o8zuxi8/AACN8OSH9bUFXNKOoRKSE67la?dl=0).
 
-* **Setup gradle.properties.** This file lives in the project root.
+* **Setup gradle.properties.** This file lives in the project root. See [ServerConfig](https://github.com/DoSomething/ServerConfig/wiki/3.0-Mobile-app:-Let's-Do-This).
 
   ```
   org.gradle.daemon=true
@@ -81,9 +81,9 @@ Before starting, you'll want to make sure you have a couple tools installed.
   org.gradle.parallel=true
 
   LDT_RELEASE_STORE_FILE=letsdothis-android-release.keystore
-  LDT_RELEASE_STORE_PASSWORD=[AVAILABLE IN THE ORG PASSWORD MANAGER]
+  LDT_RELEASE_STORE_PASSWORD=[see link above]
   LDT_RELEASE_KEY_ALIAS=letsdothis-android-release
-  LDT_RELEASE_KEY_PASSWORD=[AVAILABLE IN THE ORG PASSWORD MANAGER]
+  LDT_RELEASE_KEY_PASSWORD=[same as LDT_RELEASE_STORE_PASSWORD]
 
   android.useDeprecatedNdk=true
   ```
